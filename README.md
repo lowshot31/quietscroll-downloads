@@ -2,11 +2,19 @@
 
 YouTube 일반 영상·쇼츠와 Instagram 릴스를 앱 안에서 보고, 영상이 끝나면 자동으로 넘길 수 있습니다. 감상 반응과 플레이리스트 관계로 음악을 추천합니다. 0.10.0에서 추가한 YouTube 채널 검색과 취향 믹스도 포함합니다. Android·iOS·Windows에서 같은 음악 화면을 사용합니다. YouTube·Spotify·Apple Music 플레이리스트 공유 링크 가져오기도 지원합니다. 앱 자체 광고·회원가입·구독은 없습니다.
 
-**최신 버전은 0.12.0입니다.** 검색·채널·목록 복귀, 표지·음량·테마 선택 표시와 iOS 재생바 가독성을 개선했습니다. PC는 종료 전 다음 한 곡만 준비하는 빠른 전환을 추가했습니다. 준비된 곡은 검증 EXE에서 약 0.4초에 시작했지만 준비 실패·첫 곡의 외부 대기는 남습니다. Windows는 기존 앱을 완전히 종료한 뒤 새 EXE를 실행하세요.
+**Windows Music 최신 버전은 0.12.1, Android·iOS는 0.12.0입니다.** Windows 첫 곡 초기화를 개선해 동일 공개 곡의 시작을 검증 EXE에서 7.39초에서 0.94초로 줄였습니다. 모든 기기의 검색·목록·표지·테마·미니 플레이어 개선도 포함합니다. Windows는 기존 앱을 완전히 종료한 뒤 새 EXE를 실행하세요.
 
 [다운로드 및 설치](#다운로드-및-설치) · [화면으로 보는 기능과 사용법](FEATURES.md) · [광고 차단 확인 결과](FEATURES.md#일반-영상-광고-확인-결과)
 
 [![Windows용 QuietScroll Music 실제 화면](images/music-windows.jpg)](FEATURES.md#music으로-음악-듣기)
+
+## Windows 0.12.1 첫 곡 시작
+
+첫 곡을 누른 뒤 큰 유튜브 시청 페이지를 새로 열던 방식을, **영상 없는 플레이어 하나를 먼저 준비하고 곡 ID를 전달하는 방식**으로 바꿨습니다. 정상 로딩 중 같은 곡을 다시 요청하는 코드도 제거했습니다.
+
+같은 PC·프로필·공개 곡의 실제 첫 시작은 이전 **7.39초 → 0.94초**, 미리 준비하지 못한 상태에서도 **1.20초**였습니다. 보닝보닝 CLUB MIX도 첫 선택 후 **0.71초**에 본편을 시작했습니다. 검색·네트워크·제한된 영상의 호환 재생에는 추가 대기가 있을 수 있습니다. [측정 범위와 준비·해제 조건](FEATURES.md#windows-0121-첫-곡-시작)
+
+**기존 Windows 앱을 완전히 종료하고 새 EXE를 실행하세요.** Android·iOS 파일은 검증된 0.12.0과 동일해 다시 설치할 필요가 없습니다.
 
 ## 0.12.0에서 바뀐 화면
 
@@ -78,18 +86,19 @@ QuietScroll에는 자체 분석·광고 SDK나 사용자 데이터를 수집하�
 
 - 이어보기 주소·재생 위치·설정, 음악 보관함·가져온 플레이리스트·대기열·곡 연결 버전·차트 캐시는 기기에 저장합니다. Windows도 앱 데이터 폴더에 보관합니다. 이 정보를 개발자에게 전송하는 코드는 없습니다.
 - 추천용 감상 이력·제외 목록·후보 캐시는 기기에 저장합니다. 좋아요와 감상을 바탕으로 선호 가수·채널 이름을 검색할 때는 그 이름이 YouTube에 전달됩니다. 음악 검색어와 차트 요청은 Apple·YouTube에 전달되고, 공유한 플레이리스트 주소의 목록을 읽기 위해 YouTube·Spotify·Apple Music 공개 페이지에 요청합니다. 앨범 이미지는 해당 이미지 서버에서 받습니다. YouTube·Instagram 웹 재생과 쿠키에는 해당 서비스의 개인정보처리방침이 적용됩니다.
+- Windows 0.12.1은 첫 재생을 위해 선택 전 YouTube의 빈 플레이어 HTML·스크립트를 요청할 수 있습니다. 이때 앱 식별자를 전달하며 곡·영상 스트림을 미리 재생하지 않습니다. 배터리·숨김 상태에서는 유휴 준비를 취소합니다.
 - 로그인은 해당 서비스의 화면에서 처리합니다. QuietScroll이 비밀번호나 쿠키를 개발자에게 전송하는 코드는 없습니다. Windows 음악 앱의 계정 로그인은 지원 범위에 포함하지 않습니다.
 - Android APK가 선언한 권한은 인터넷 연결 `INTERNET` 하나입니다. 접근성 서비스 권한을 요구하지 않습니다. IPA에도 연락처·사진·마이크·카메라 권한 요청 항목이 없습니다. 재생 제어 코드는 설치 파일에 포함돼 있습니다.
 
-확인 범위는 0.12.0 소스와 공개 파일의 권한·구성입니다. 독립적인 외부 보안 감사나 모든 제삼자 웹 코드의 검증을 뜻하지 않습니다. [0.12.0 릴리즈](https://github.com/lowshot31/quietscroll-downloads/releases/tag/v0.12.0)에 파일별 SHA-256과 Android 인증서 지문을 공개합니다. 소스는 개발자 개인 비공개 저장소에서 관리하며 이 저장소에는 설치 파일·설명·화면만 공개합니다.
+확인 범위는 Windows 0.12.1·Android/iOS 0.12.0 소스와 공개 파일의 권한·구성입니다. 독립적인 외부 보안 감사나 모든 제삼자 웹 코드의 검증을 뜻하지 않습니다. [0.12.1 릴리즈](https://github.com/lowshot31/quietscroll-downloads/releases/tag/v0.12.1)에 파일별 SHA-256과 Android 인증서 지문을 공개합니다. 소스는 개발자 개인 비공개 저장소에서 관리하며 이 저장소에는 설치 파일·설명·화면만 공개합니다.
 
 ## 다운로드 및 설치
 
 | 기기 | 최신 버전 받기 | 설치 방법 |
 |---|---|---|
-| Windows 10/11 · x64 | [Music EXE 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Music-Windows.exe) | 포터블 파일을 실행합니다. 별도 설치 프로그램이 없는 음악 전용 앱입니다. 코드 서명 인증서는 없습니다. |
-| Android 8.0 이상 | [Android APK 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Android.apk) | APK를 열고 설치합니다. 설치 권한을 요청하면 파일을 열 때 사용한 앱에 ‘이 출처 허용’을 선택하세요. |
-| iPhone · iOS 16 이상 | [개인 서명용 IPA 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-iOS-unsigned.ipa) | AltStore Classic의 **My Apps → +**에서 IPA를 골라 본인 계정으로 개인 서명하고 설치합니다. 미서명 파일을 바로 실행할 수는 없습니다. |
+| Windows 10/11 · x64 · 0.12.1 | [Music EXE 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Music-Windows.exe) | 포터블 파일을 실행합니다. 별도 설치 프로그램이 없는 음악 전용 앱입니다. 코드 서명 인증서는 없습니다. |
+| Android 8.0 이상 · 0.12.0 | [Android APK 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Android.apk) | APK를 열고 설치합니다. 설치 권한을 요청하면 파일을 열 때 사용한 앱에 ‘이 출처 허용’을 선택하세요. |
+| iPhone · iOS 16 이상 · 0.12.0 | [개인 서명용 IPA 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-iOS-unsigned.ipa) | AltStore Classic의 **My Apps → +**에서 IPA를 골라 본인 계정으로 개인 서명하고 설치합니다. 미서명 파일을 바로 실행할 수는 없습니다. |
 
 Windows Music 0.9.3에서는 재생 버튼 아래의 스피커와 음량 막대로 앱 소리만 조절합니다. 음소거를 해제하면 이전 음량으로 돌아오며 다음 곡·재실행에도 선택을 유지합니다. 동영상 위의 휠도 앱 화면을 움직이고, 작은 창의 앨범 카드는 여러 줄로 배치됩니다.
 
