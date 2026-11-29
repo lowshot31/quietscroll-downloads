@@ -1,6 +1,6 @@
 # QuietScroll
 
-YouTube 일반 영상·쇼츠와 Instagram 릴스를 앱 안에서 보고, 영상이 끝나면 자동으로 넘길 수 있습니다. **0.9.2는 음악 재생 화면을 이미지와 동영상으로 전환할 수 있습니다.** YouTube·Spotify·Apple Music 플레이리스트 공유 링크 가져오기도 지원합니다. 앱 자체 광고·회원가입·구독은 없습니다.
+YouTube 일반 영상·쇼츠와 Instagram 릴스를 앱 안에서 보고, 영상이 끝나면 자동으로 넘길 수 있습니다. **Windows Music 0.9.3은 음량·음소거, 휠 스크롤과 작은 창 배치를 개선했습니다.** 모바일 최신판은 0.9.2이며 음악 재생 화면을 이미지와 동영상으로 전환할 수 있습니다. YouTube·Spotify·Apple Music 플레이리스트 공유 링크 가져오기도 지원합니다. 앱 자체 광고·회원가입·구독은 없습니다.
 
 [다운로드 및 설치](#다운로드-및-설치) · [화면으로 보는 기능과 사용법](FEATURES.md) · [광고 차단 확인 결과](FEATURES.md#일반-영상-광고-확인-결과)
 
@@ -55,7 +55,7 @@ QuietScroll에는 자체 분석·광고 SDK나 사용자 데이터를 수집하�
 - 로그인은 해당 서비스의 화면에서 처리합니다. QuietScroll이 비밀번호나 쿠키를 개발자에게 전송하는 코드는 없습니다. Windows 음악 앱의 계정 로그인은 지원 범위에 포함하지 않습니다.
 - Android APK가 선언한 권한은 인터넷 연결 `INTERNET` 하나입니다. 접근성 서비스 권한을 요구하지 않습니다. IPA에도 연락처·사진·마이크·카메라 권한 요청 항목이 없습니다. 재생 제어 코드는 설치 파일에 포함돼 있습니다.
 
-확인 범위는 0.9.2 소스와 공개 파일의 권한·구성입니다. 독립적인 외부 보안 감사나 모든 제삼자 웹 코드의 검증을 뜻하지 않습니다. [0.9.2 릴리즈](https://github.com/lowshot31/quietscroll-downloads/releases/tag/v0.9.2)에 파일별 SHA-256과 Android 인증서 지문을 공개합니다. 소스는 개발자 개인 비공개 저장소에서 관리하며 이 저장소에는 설치 파일·설명·화면만 공개합니다.
+확인 범위는 Windows 0.9.3과 모바일 0.9.2 소스·공개 파일의 권한·구성입니다. 독립적인 외부 보안 감사나 모든 제삼자 웹 코드의 검증을 뜻하지 않습니다. [0.9.3 릴리즈](https://github.com/lowshot31/quietscroll-downloads/releases/tag/v0.9.3)에 파일별 SHA-256과 Android 인증서 지문을 공개합니다. 소스는 개발자 개인 비공개 저장소에서 관리하며 이 저장소에는 설치 파일·설명·화면만 공개합니다.
 
 ## 다운로드 및 설치
 
@@ -64,6 +64,14 @@ QuietScroll에는 자체 분석·광고 SDK나 사용자 데이터를 수집하�
 | Windows 10/11 · x64 | [Music EXE 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Music-Windows.exe) | 포터블 파일을 실행합니다. 별도 설치 프로그램이 없는 음악 전용 앱입니다. 코드 서명 인증서는 없습니다. |
 | Android 8.0 이상 | [Android APK 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Android.apk) | APK를 열고 설치합니다. 설치 권한을 요청하면 파일을 열 때 사용한 앱에 ‘이 출처 허용’을 선택하세요. |
 | iPhone · iOS 16 이상 | [개인 서명용 IPA 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-iOS-unsigned.ipa) | AltStore Classic의 **My Apps → +**에서 IPA를 골라 본인 계정으로 개인 서명하고 설치합니다. 미서명 파일을 바로 실행할 수는 없습니다. |
+
+Windows Music 0.9.3에서는 재생 버튼 아래의 스피커와 음량 막대로 앱 소리만 조절합니다. 음소거를 해제하면 이전 음량으로 돌아오며 다음 곡·재실행에도 선택을 유지합니다. 동영상 위의 휠도 앱 화면을 움직이고, 작은 창의 앨범 카드는 여러 줄로 배치됩니다.
+
+### Windows SmartScreen 경고
+
+현재 Windows EXE는 디지털 서명이 없어 ‘알 수 없는 게시자’ 경고가 나타날 수 있습니다. GitHub 공식 릴리즈에서 받은 파일인지 확인하고, 릴리즈의 SHA256SUMS.txt와 해시를 대조하세요. 신뢰할 수 있는 출처라고 판단한 경우에만 **추가 정보 → 실행**을 선택합니다. 이미 실행 버튼이 보이면 해당 버튼을 선택할 수 있습니다. Windows 전체 보안 기능을 끌 필요는 없습니다. 해시 일치는 릴리즈 파일과 같다는 뜻이며 악성 코드가 없음을 독립적으로 증명하지는 않습니다.
+
+공인 코드 서명은 게시자 확인과 버전 간 평판 축적에 도움이 되지만 새 게시자의 경고를 즉시 없애지는 않습니다. 자체 서명 인증서나 ZIP 포장도 일반 사용자에게 공인된 게시자 신뢰를 제공하지 않습니다. [Microsoft SmartScreen 안내](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/smartscreen-reputation)
 
 Windows는 음악 기능을 제공합니다. YouTube 일반 영상·쇼츠·릴스용 QuietScroll은 Android·iPhone 앱에 포함돼 있습니다. macOS·Linux용 실행 파일은 제공하지 않습니다.
 
