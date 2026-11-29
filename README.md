@@ -4,11 +4,25 @@
 
 YouTube 일반 영상·쇼츠와 Instagram 릴스를 앱 안에서 보고, 영상이 끝나면 자동으로 넘길 수 있습니다. 감상 반응과 플레이리스트 관계로 음악을 추천합니다. 0.10.0에서 추가한 YouTube 채널 검색과 취향 믹스도 포함합니다. Android·iOS·Windows에서 같은 음악 화면을 사용합니다. YouTube·Spotify·Apple Music 플레이리스트 공유 링크 가져오기도 지원합니다. 앱 자체 광고·회원가입·구독은 없습니다.
 
-**Windows Music 최신 버전은 0.12.1, Android·iOS는 0.12.0입니다.** Windows 첫 곡 초기화를 개선해 동일 공개 곡의 시작을 검증 EXE에서 7.39초에서 0.94초로 줄였습니다. 모든 기기의 검색·목록·표지·테마·미니 플레이어 개선도 포함합니다. Windows는 기존 앱을 완전히 종료한 뒤 새 EXE를 실행하세요.
+**Android·iOS 최신 버전은 0.13.0, Windows Music은 0.12.1입니다.** Windows 첫 곡 초기화를 개선해 동일 공개 곡의 시작을 검증 EXE에서 7.39초에서 0.94초로 줄였습니다. 모든 기기의 검색·목록·표지·테마·미니 플레이어 개선도 포함합니다. Windows는 기존 앱을 완전히 종료한 뒤 새 EXE를 실행하세요.
 
 [다운로드 및 설치](#다운로드-및-설치) · [화면으로 보는 기능과 사용법](FEATURES.md) · [광고 차단 확인 결과](FEATURES.md#일반-영상-광고-확인-결과)
 
 [![Windows용 QuietScroll Music 실제 화면](images/music-windows.jpg)](FEATURES.md#music으로-음악-듣기)
+
+## Music 0.13.0 화면 꺼짐 재생
+
+[실제 재생 측정과 iOS 확인 범위](verification/music-background-0.13.0.json)
+
+Android·iOS Music의 재생과 다음 곡 처리를 OS 플레이어로 옮겼습니다. 홈으로 이동하거나 화면을 끄고도 목록을 이어 듣도록 구현했습니다. 시스템 미디어 제어에서 재생·일시정지·이전·다음 곡을 조작합니다. 셔플·반복·취침 예약도 같은 대기열에 적용합니다. 일반 YouTube·쇼츠·릴스 화면의 동작은 그대로입니다.
+
+**Android는 실제 YouTube 오디오로 에뮬레이터에서 확인했습니다.** 화면 꺼짐 자동 다음 곡과 Activity 종료 후 재생 유지, 곡 목록 직접 입력의 네이티브 연결을 검사했습니다. 두 번째 곡 약 2분 38초 전체를 화면이 꺼진 채 재생한 뒤 세 번째 곡으로 넘어갔습니다.
+
+**iOS는 실기기 검증이 남았습니다.** iPhone 16 Pro / iOS 18.5 시뮬레이터에서 실제 무음 AAC 파일의 네이티브 재생·홈 이동·다음 곡 진행을 확인했습니다. GitHub의 실제 YouTube 검사는 재생 확인 요구 응답으로 보류됐으며 iPhone 화면 잠금·LiveContainer 실행은 미확인입니다. 설치와 시험 순서는 [iPhone 설치 안내](IOS-INSTALL.md)를 따릅니다.
+
+모바일 이미지 모드는 오디오만 재생합니다. 동영상을 켜면 별도의 음성 없는 영상 화면을 맞추며 화면을 끄면 그 영상을 중단합니다. 오디오를 추가 인코딩하거나 파일로 저장하지 않습니다. 재생 주소·다음 곡 정보는 기기에서 직접 처리하며 개발자 중계 서버는 없습니다.
+
+앱의 Music 뒤로 가기나 시스템 미디어 알림의 종료로 재생을 끝냅니다. 강제 종료·기기 재시동 후 자동 재생은 지원하지 않습니다. 배터리 사용 시간과 모든 제조사·네트워크의 장시간 동작을 실측한 것은 아닙니다.
 
 ## Windows 0.12.1 첫 곡 시작
 
@@ -16,7 +30,7 @@ YouTube 일반 영상·쇼츠와 Instagram 릴스를 앱 안에서 보고, 영�
 
 같은 PC·프로필·공개 곡의 실제 첫 시작은 이전 **7.39초 → 0.94초**, 미리 준비하지 못한 상태에서도 **1.20초**였습니다. 보닝보닝 CLUB MIX도 첫 선택 후 **0.71초**에 본편을 시작했습니다. 검색·네트워크·제한된 영상의 호환 재생에는 추가 대기가 있을 수 있습니다. [측정 범위와 준비·해제 조건](FEATURES.md#windows-0121-첫-곡-시작)
 
-**기존 Windows 앱을 완전히 종료하고 새 EXE를 실행하세요.** Android·iOS 파일은 검증된 0.12.0과 동일해 다시 설치할 필요가 없습니다.
+**기존 Windows 앱을 완전히 종료하고 새 EXE를 실행하세요.** Windows EXE는 기존 0.12.1과 같습니다. Android·iOS는 새 0.13.0 파일로 업데이트하세요.
 
 ## 0.12.0에서 바뀐 화면
 
@@ -32,11 +46,11 @@ YouTube 일반 영상·쇼츠와 Instagram 릴스를 앱 안에서 보고, 영�
 
 차트는 Apple의 공개 지역별 Top 50, 검색은 iTunes 곡 정보와 YouTube 결과를 사용합니다. 공개 플레이리스트의 공유 링크를 붙여넣으면 이름·순서를 유지해 별도 목록에 저장합니다. 계정 연결과 비공개 목록 가져오기는 지원하지 않습니다. 보관함·대기열·설정은 각 기기에 저장되며 기기 간 동기화는 없습니다.
 
-음악은 YouTube 웹 플레이어로 재생하고 추가 인코딩을 하지 않습니다. 모바일 화면 잠금·백그라운드 음악 재생과 오프라인 음원 저장은 이번 버전에서 지원하지 않습니다. iPhone 실기기의 재생은 아직 확인하지 못했으며 iOS 빌드·시뮬레이터 화면과 네이티브 검사를 통과한 상태입니다.
+Windows는 YouTube 웹 플레이어, 모바일 0.13.0은 원본 오디오를 OS 플레이어로 재생하며 추가 인코딩을 하지 않습니다. 0.13.0 모바일 Music에는 네이티브 백그라운드 대기열을 추가했습니다. Android의 화면 꺼짐 재생은 에뮬레이터에서 확인했고 iPhone 실기기는 미검증입니다. 오프라인 음원 저장은 지원하지 않습니다.
 
 음악 재생 화면은 **이미지**가 기본입니다. 앨범 표지나 유튜브 썸네일 위의 **이미지 / 동영상**으로 표시를 바꾸세요. 선택은 기기에 저장하며 곡·재생 위치·소리·일시정지 상태를 유지합니다. 앨범 표지가 없는 곡은 선택된 YouTube 영상의 썸네일을 사용합니다.
 
-이번 기능은 화면 표시 전환입니다. 이미지 모드에서도 소리는 YouTube 웹 플레이어에서 재생되므로 영상 데이터가 사용될 수 있습니다. 오디오 전용 스트림이나 데이터 절약 모드로 안내하지 않습니다.
+0.13.0 모바일 Music은 네이티브 오디오를 사용하므로 이미지 모드에서 영상 스트림을 재생하지 않습니다. Windows 0.12.1은 기존 웹 플레이어를 사용해 이미지 모드에서도 영상 데이터가 사용될 수 있습니다.
 
 [이미지·동영상 전환 실제 화면](FEATURES.md#이미지와-동영상-바꾸기)
 
@@ -90,13 +104,13 @@ QuietScroll에는 자체 분석·광고 SDK나 사용자 데이터를 수집하�
 - 추천용 감상 이력·제외 목록·후보 캐시는 기기에 저장합니다. 좋아요와 감상을 바탕으로 선호 가수·채널 이름을 검색할 때는 그 이름이 YouTube에 전달됩니다. 음악 검색어와 차트 요청은 Apple·YouTube에 전달되고, 공유한 플레이리스트 주소의 목록을 읽기 위해 YouTube·Spotify·Apple Music 공개 페이지에 요청합니다. 앨범 이미지는 해당 이미지 서버에서 받습니다. YouTube·Instagram 웹 재생과 쿠키에는 해당 서비스의 개인정보처리방침이 적용됩니다.
 - Windows 0.12.1은 첫 재생을 위해 선택 전 YouTube의 빈 플레이어 HTML·스크립트를 요청할 수 있습니다. 이때 앱 식별자를 전달하며 곡·영상 스트림을 미리 재생하지 않습니다. 배터리·숨김 상태에서는 유휴 준비를 취소합니다.
 - 로그인은 해당 서비스의 화면에서 처리합니다. QuietScroll이 비밀번호나 쿠키를 개발자에게 전송하는 코드는 없습니다. Windows 음악 앱의 계정 로그인은 지원 범위에 포함하지 않습니다.
-- Android APK가 선언한 권한은 인터넷 연결 `INTERNET` 하나입니다. 접근성 서비스 권한을 요구하지 않습니다. IPA에도 연락처·사진·마이크·카메라 권한 요청 항목이 없습니다. 재생 제어 코드는 설치 파일에 포함돼 있습니다.
+- Android 0.13.0은 `INTERNET`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `WAKE_LOCK` 네 개를 선언합니다. 음악 재생 서비스를 유지하고 재생 중 CPU가 잠들지 않도록 하는 권한입니다. 접근성 서비스 권한을 요구하지 않습니다. IPA에도 연락처·사진·마이크·카메라 권한 요청 항목이 없습니다. 재생 제어 코드는 설치 파일에 포함돼 있습니다.
 
-확인 범위는 Windows 0.12.1·Android/iOS 0.12.0 소스와 공개 파일의 권한·구성입니다. 독립적인 외부 보안 감사나 모든 제삼자 웹 코드의 검증을 뜻하지 않습니다. [0.12.1 릴리즈](https://github.com/lowshot31/quietscroll-downloads/releases/tag/v0.12.1)에 파일별 SHA-256과 Android 인증서 지문을 공개합니다. 소스는 개발자 개인 비공개 저장소에서 관리하며 이 저장소에는 설치 파일·설명·화면만 공개합니다.
+확인 범위는 Windows 0.12.1·Android/iOS 0.13.0 소스와 공개 파일의 권한·구성입니다. 독립적인 외부 보안 감사나 모든 제삼자 웹 코드의 검증을 뜻하지 않습니다. [0.13.0 릴리즈](https://github.com/lowshot31/quietscroll-downloads/releases/tag/v0.13.0)에 파일별 SHA-256과 Android 인증서 지문을 공개합니다. 소스는 개발자 개인 비공개 저장소에서 관리하며 이 저장소에는 설치 파일·설명·화면만 공개합니다.
 
 ## 백그라운드 재생 확인
 
-Windows Music 0.12.1 공개 EXE에서 최소화·숨김 상태의 실제 재생과 숨긴 상태의 다음 곡 전환을 무음으로 확인했습니다. Windows 잠금·절전은 미확인입니다. Android 0.12.0 에뮬레이터는 홈 이동·화면 끄기에서 실제 재생이 멈췄습니다. iOS 0.12.0도 비활성화 시 정지하는 코드와 백그라운드 오디오 미설정을 확인했으며 iPhone 실기기는 미검증입니다. **현재 모바일 버전은 백그라운드 음악 재생을 지원하지 않습니다.**
+Windows Music 0.12.1 공개 EXE는 최소화·숨김 상태 재생과 숨긴 상태의 다음 곡 전환을 무음 확인했습니다. Windows 잠금·절전은 미확인입니다. Android·iOS는 위 0.13.0의 네이티브 Music 재생으로 바꿨습니다.
 
 iPhone 배포 안내는 [iLoader → LiveContainer + SideStore](IOS-INSTALL.md)를 기준으로 정리했습니다. 최초 설정 뒤 PC 없이 갱신하는 방법이며 7일 만료와 Wi-Fi·LocalDevVPN 조건은 유지됩니다. QuietScroll의 LiveContainer 실제 실행은 아직 미확인입니다.
 
@@ -105,8 +119,8 @@ iPhone 배포 안내는 [iLoader → LiveContainer + SideStore](IOS-INSTALL.md)�
 | 기기 | 최신 버전 받기 | 설치 방법 |
 |---|---|---|
 | Windows 10/11 · x64 · 0.12.1 | [Music EXE 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Music-Windows.exe) | 포터블 파일을 실행합니다. 별도 설치 프로그램이 없는 음악 전용 앱입니다. 코드 서명 인증서는 없습니다. |
-| Android 8.0 이상 · 0.12.0 | [Android APK 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Android.apk) | APK를 열고 설치합니다. 설치 권한을 요청하면 파일을 열 때 사용한 앱에 ‘이 출처 허용’을 선택하세요. |
-| iPhone · iOS 16 이상 · 0.12.0 | [개인 서명용 IPA 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-iOS-unsigned.ipa) | [iLoader → LiveContainer + SideStore 설치 안내](IOS-INSTALL.md)를 따르세요. 최초 설정 후 아이폰에서 갱신합니다. LiveContainer 실기기 호환은 아직 미확인입니다. |
+| Android 8.0 이상 · 0.13.0 | [Android APK 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Android.apk) | APK를 열고 설치합니다. 설치 권한을 요청하면 파일을 열 때 사용한 앱에 ‘이 출처 허용’을 선택하세요. |
+| iPhone · iOS 16 이상 · 0.13.0 | [개인 서명용 IPA 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-iOS-unsigned.ipa) | [iLoader → LiveContainer + SideStore 설치 안내](IOS-INSTALL.md)를 따르세요. 최초 설정 후 아이폰에서 갱신합니다. LiveContainer 실기기 호환은 아직 미확인입니다. |
 
 Windows Music 0.9.3에서는 재생 버튼 아래의 스피커와 음량 막대로 앱 소리만 조절합니다. 음소거를 해제하면 이전 음량으로 돌아오며 다음 곡·재실행에도 선택을 유지합니다. 동영상 위의 휠도 앱 화면을 움직이고, 작은 창의 앨범 카드는 여러 줄로 배치됩니다.
 

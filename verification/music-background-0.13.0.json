@@ -1,0 +1,51 @@
+{
+  "version": "0.13.0",
+  "build": 18,
+  "checkedOn": "2026-11-29",
+  "android": {
+    "environment": "Android 15 emulator, -no-audio; signed public APK; real YouTube audio",
+    "initial": {
+      "currentTime": 0.69,
+      "duration": 244.344,
+      "paused": false
+    },
+    "beforeScreenOff": {
+      "currentTime": 237.991,
+      "duration": 244.344,
+      "paused": false
+    },
+    "automaticNext": {
+      "videoId": "FP-IopSHomc",
+      "currentTime": 0.784,
+      "duration": 158.592,
+      "paused": false
+    },
+    "nextContinued": {
+      "currentTime": 3.347,
+      "duration": 158.592,
+      "paused": false
+    },
+    "fullSongWithScreenOff": {
+      "title": "I Didn’t Change My Number",
+      "duration": 158.592,
+      "next": "Billie Bossa Nova"
+    }
+  },
+  "ios": {
+    "environment": "iPhone 16 Pro, iOS 18.5 simulator",
+    "passedTests": 12,
+    "skippedTests": 2,
+    "failedTests": 0,
+    "backgroundTest": "Passed: real silent AAC file, home screen, AVQueuePlayer time continues into next item.",
+    "youtubeNetwork": "Skipped: playback confirmation required on GitHub runner network.",
+    "unverified": [
+      "physical iPhone screen lock",
+      "physical iPhone YouTube playback",
+      "LiveContainer execution"
+    ]
+  },
+  "windows": {
+    "version": "0.12.1",
+    "unchanged": true
+  }
+}

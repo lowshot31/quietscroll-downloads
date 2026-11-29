@@ -26,7 +26,7 @@ QuietScroll은 iOS 16 이상용 미서명 IPA입니다. App Store 설치 링크�
 
 ## QuietScroll 가져오기
 
-1. 아이폰 Safari에서 [QuietScroll 개인 서명용 IPA 받기](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-iOS-unsigned.ipa)를 눌러 파일 앱에 저장합니다. 현재 파일은 iOS 0.12.0 빌드 17입니다.
+1. 아이폰 Safari에서 [QuietScroll 개인 서명용 IPA 받기](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-iOS-unsigned.ipa)를 눌러 파일 앱에 저장합니다. 현재 파일은 iOS 0.13.0 빌드 18입니다.
 2. LiveContainer **Apps → +**에서 IPA를 선택하고 QuietScroll을 실행합니다. 이 가져오기 절차는 [LiveContainer 공식 사용법](https://github.com/LiveContainer/LiveContainer#installing-apps)에 따른 것이며 **QuietScroll의 실제 LiveContainer 호환 성공을 뜻하지 않습니다**.
 3. 초기 화면·YouTube 재생·Music 검색과 재생·앱 재실행을 순서대로 확인합니다. 릴스 로그인과 재생도 아이폰에서 별도로 확인해야 합니다.
 4. LiveContainer 안에서 실행되지 않으면 같은 IPA를 SideStore의 **My Apps → +**에서 직접 서명·설치해 비교합니다. 직접 설치는 별도 앱 슬롯을 사용합니다. [공식 호환성 문제 확인 방법](https://livecontainer.github.io/docs/faq#fast-triage)
@@ -36,5 +36,6 @@ QuietScroll은 iOS 16 이상용 미서명 IPA입니다. App Store 설치 링크�
 ## 확인한 범위
 
 - GitHub의 iOS 빌드·시뮬레이터 검사를 통과한 IPA를 배포합니다. LiveContainer에 가져오기·실기기 재생·실기기 갱신은 아직 미확인입니다.
-- **현재 모바일 버전은 백그라운드·화면 잠금 음악 재생을 지원하지 않습니다.** LiveContainer로 설치해도 이 기능이 추가되지는 않습니다.
+- iOS 0.13.0은 네이티브 Music 대기열과 백그라운드 오디오 설정을 포함합니다. 시뮬레이터의 실제 AAC 재생·홈 이동·다음 곡 검사는 통과했습니다. 실제 YouTube 네트워크 재생은 CI의 재생 확인 요구로 보류됐으며, iPhone 화면 잠금·LiveContainer 재생은 미확인입니다.
+- 설치 후 Music에서 목록 전체 재생을 선택하고, 곡 끝 약 10초 전으로 이동한 뒤 화면을 잠가 다음 곡을 확인합니다. 이후 두 곡 이상을 화면이 꺼진 채 유지해 봅니다. LiveContainer에서 문제가 나면 같은 IPA를 SideStore에 직접 설치해 비교합니다. 설치 방식만으로 검증이 완료되지는 않습니다.
 - 이 문서를 추가하며 Apple 계정 인증, 인증서 변경, 기기 서명·설치를 자동으로 실행하지 않았습니다.
