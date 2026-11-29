@@ -1,0 +1,62 @@
+{
+  "version": "0.13.1",
+  "build": 19,
+  "localTests": {
+    "unit": 75,
+    "chromiumAndWebkit": 178,
+    "androidBuildAndLint": "passed"
+  },
+  "androidSignedAPK": {
+    "version": "0.13.1",
+    "initial": {
+      "videoId": "7AS9r_E0PY4",
+      "time": 0.665,
+      "paused": false
+    },
+    "headerBack": true,
+    "sheetBack": true,
+    "playlistBack": true,
+    "homeBack": true,
+    "continued": {
+      "videoId": "7AS9r_E0PY4",
+      "time": 19.833,
+      "paused": false
+    },
+    "rootExit": true,
+    "scope": "Signed release APK; accessibility UI and real Android system Back; real YouTube audio continues until explicit Music home exit. Isolated -no-audio emulator."
+  },
+  "ios": {
+    "method": "unsigned resource repackaging; no Xcode build or iOS runtime verification",
+    "nativeSourceRef": "2cf9687",
+    "nativeExecutableSHA256": "abe8622cdfa0b7d1c4606eda536ba2cfe62d7acf623182ec64741d93888768e0",
+    "version": "0.13.1",
+    "build": "19",
+    "inputSHA256": "62afe841554f14e15ae859d5b0dab034b0a14d5d1eb18fced70c0a041ebaf87c",
+    "outputSHA256": "4b208d26016bdcdeb6e3032332f8863a5c393e6d241a2b68524f651d872d3654",
+    "changedEntries": [
+      "Payload/QuietScroll.app/music.js",
+      "Payload/QuietScroll.app/Info.plist"
+    ]
+  },
+  "iosRuntimeVerified": false,
+  "githubActions": "Runner not started: recent account payments failed or spending limit requires increase. Run 46275774404.",
+  "sharedResourcesMatched": [
+    "content-blockers.json",
+    "glass.js",
+    "music-core.js",
+    "music.css",
+    "music.html",
+    "music.js",
+    "player-bridge.js",
+    "player-core.js",
+    "playlist-core.js",
+    "site-adapters.js",
+    "youtube-adblock.js"
+  ],
+  "sha256": {
+    "QuietScroll-Android.apk": "999684341d5a5dea718af1a69fcc097e49c157717a69289d7f710584b94659e1",
+    "QuietScroll-iOS-unsigned.ipa": "4b208d26016bdcdeb6e3032332f8863a5c393e6d241a2b68524f651d872d3654",
+    "QuietScroll-Music-Windows.exe": "07146f629c1971f3999011f3d0ff2f5e75c7fd41c8c84a3ce60fa79fae8e35eb"
+  },
+  "windows": "0.12.1 unchanged"
+}

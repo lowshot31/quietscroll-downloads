@@ -4,11 +4,19 @@
 
 YouTube 일반 영상·쇼츠와 Instagram 릴스를 앱 안에서 보고, 영상이 끝나면 자동으로 넘길 수 있습니다. 감상 반응과 플레이리스트 관계로 음악을 추천합니다. 0.10.0에서 추가한 YouTube 채널 검색과 취향 믹스도 포함합니다. Android·iOS·Windows에서 같은 음악 화면을 사용합니다. YouTube·Spotify·Apple Music 플레이리스트 공유 링크 가져오기도 지원합니다. 앱 자체 광고·회원가입·구독은 없습니다.
 
-**Android·iOS 최신 버전은 0.13.0, Windows Music은 0.12.1입니다.** Windows 첫 곡 초기화를 개선해 동일 공개 곡의 시작을 검증 EXE에서 7.39초에서 0.94초로 줄였습니다. 모든 기기의 검색·목록·표지·테마·미니 플레이어 개선도 포함합니다. Windows는 기존 앱을 완전히 종료한 뒤 새 EXE를 실행하세요.
+**Android·iOS 최신 버전은 0.13.1, Windows Music은 0.12.1입니다.** Windows 첫 곡 초기화를 개선해 동일 공개 곡의 시작을 검증 EXE에서 7.39초에서 0.94초로 줄였습니다. 모든 기기의 검색·목록·표지·테마·미니 플레이어 개선도 포함합니다. Windows는 기존 앱을 완전히 종료한 뒤 새 EXE를 실행하세요.
 
 [다운로드 및 설치](#다운로드-및-설치) · [화면으로 보는 기능과 사용법](FEATURES.md) · [광고 차단 확인 결과](FEATURES.md#일반-영상-광고-확인-결과)
 
 [![Windows용 QuietScroll Music 실제 화면](images/music-windows.jpg)](FEATURES.md#music으로-음악-듣기)
+
+## Music 0.13.1 뒤로 가기·취소
+
+모바일에서 뒤로 가기를 누르면 열린 설정·가져오기 창부터 닫고, 재생 화면은 원래 곡 목록으로, 플레이리스트는 보관함으로, 검색·보관함은 Music 홈으로 돌아갑니다. Music 홈에서 한 번 더 눌러야 영상 화면으로 나갑니다. Android 시스템 뒤로 가기에도 같은 순서를 적용합니다.
+
+곡을 찾는 중 돌아가면 그 선택을 취소하고 늦게 도착한 검색 결과로 재생하지 않습니다. 이미 듣던 곡이 있다면 그대로 이어집니다. 재생을 시작한 뒤 목록으로 돌아가도 음악은 계속되며 Music 홈에서 영상 화면으로 나갈 때 정지합니다.
+
+Android 공개 APK에서 실제 시스템 버튼·창 닫기·목록 복귀·YouTube 음악 재생 유지를 확인했습니다. 공통 검사 75개와 Chromium·WebKit 검사 178개가 통과했습니다. **iOS 0.13.1은 새 Xcode 빌드가 아닌 화면 리소스 갱신 IPA입니다.** GitHub Actions가 계정 결제·사용 한도 사유로 작업 시작을 차단했습니다. 이전 0.13.0의 네이티브 실행 파일이 그대로인 것을 확인하고 music.js와 버전 정보만 교체했습니다. 이번 iOS 시뮬레이터·실기기 실행은 미검증입니다. [패키지·검증 범위](verification/music-navigation-0.13.1.json)
 
 ## Music 0.13.0 화면 꺼짐 재생
 
@@ -22,7 +30,7 @@ Android·iOS Music의 재생과 다음 곡 처리를 OS 플레이어로 옮겼�
 
 모바일 이미지 모드는 오디오만 재생합니다. 동영상을 켜면 별도의 음성 없는 영상 화면을 맞추며 화면을 끄면 그 영상을 중단합니다. 오디오를 추가 인코딩하거나 파일로 저장하지 않습니다. 재생 주소·다음 곡 정보는 기기에서 직접 처리하며 개발자 중계 서버는 없습니다.
 
-앱의 Music 뒤로 가기나 시스템 미디어 알림의 종료로 재생을 끝냅니다. 강제 종료·기기 재시동 후 자동 재생은 지원하지 않습니다. 배터리 사용 시간과 모든 제조사·네트워크의 장시간 동작을 실측한 것은 아닙니다.
+Music 홈에서 뒤로 가기로 영상 화면에 나가거나 시스템 미디어 알림의 종료로 재생을 끝냅니다. 강제 종료·기기 재시동 후 자동 재생은 지원하지 않습니다. 배터리 사용 시간과 모든 제조사·네트워크의 장시간 동작을 실측한 것은 아닙니다.
 
 ## Windows 0.12.1 첫 곡 시작
 
@@ -30,7 +38,7 @@ Android·iOS Music의 재생과 다음 곡 처리를 OS 플레이어로 옮겼�
 
 같은 PC·프로필·공개 곡의 실제 첫 시작은 이전 **7.39초 → 0.94초**, 미리 준비하지 못한 상태에서도 **1.20초**였습니다. 보닝보닝 CLUB MIX도 첫 선택 후 **0.71초**에 본편을 시작했습니다. 검색·네트워크·제한된 영상의 호환 재생에는 추가 대기가 있을 수 있습니다. [측정 범위와 준비·해제 조건](FEATURES.md#windows-0121-첫-곡-시작)
 
-**기존 Windows 앱을 완전히 종료하고 새 EXE를 실행하세요.** Windows EXE는 기존 0.12.1과 같습니다. Android·iOS는 새 0.13.0 파일로 업데이트하세요.
+**기존 Windows 앱을 완전히 종료하고 새 EXE를 실행하세요.** Windows EXE는 기존 0.12.1과 같습니다. Android·iOS는 새 0.13.1 파일로 업데이트하세요.
 
 ## 0.12.0에서 바뀐 화면
 
@@ -119,8 +127,8 @@ iPhone 배포 안내는 [iLoader → LiveContainer + SideStore](IOS-INSTALL.md)�
 | 기기 | 최신 버전 받기 | 설치 방법 |
 |---|---|---|
 | Windows 10/11 · x64 · 0.12.1 | [Music EXE 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Music-Windows.exe) | 포터블 파일을 실행합니다. 별도 설치 프로그램이 없는 음악 전용 앱입니다. 코드 서명 인증서는 없습니다. |
-| Android 8.0 이상 · 0.13.0 | [Android APK 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Android.apk) | APK를 열고 설치합니다. 설치 권한을 요청하면 파일을 열 때 사용한 앱에 ‘이 출처 허용’을 선택하세요. |
-| iPhone · iOS 16 이상 · 0.13.0 | [개인 서명용 IPA 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-iOS-unsigned.ipa) | [iLoader → LiveContainer + SideStore 설치 안내](IOS-INSTALL.md)를 따르세요. 최초 설정 후 아이폰에서 갱신합니다. LiveContainer 실기기 호환은 아직 미확인입니다. |
+| Android 8.0 이상 · 0.13.1 | [Android APK 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Android.apk) | APK를 열고 설치합니다. 설치 권한을 요청하면 파일을 열 때 사용한 앱에 ‘이 출처 허용’을 선택하세요. |
+| iPhone · iOS 16 이상 · 0.13.1 | [개인 서명용 IPA 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-iOS-unsigned.ipa) | [iLoader → LiveContainer + SideStore 설치 안내](IOS-INSTALL.md)를 따르세요. 최초 설정 후 아이폰에서 갱신합니다. LiveContainer 실기기 호환은 아직 미확인입니다. |
 
 Windows Music 0.9.3에서는 재생 버튼 아래의 스피커와 음량 막대로 앱 소리만 조절합니다. 음소거를 해제하면 이전 음량으로 돌아오며 다음 곡·재실행에도 선택을 유지합니다. 동영상 위의 휠도 앱 화면을 움직이고, 작은 창의 앨범 카드는 여러 줄로 배치됩니다.
 

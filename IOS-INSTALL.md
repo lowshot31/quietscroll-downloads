@@ -26,7 +26,7 @@ QuietScroll은 iOS 16 이상용 미서명 IPA입니다. App Store 설치 링크�
 
 ## QuietScroll 가져오기
 
-1. 아이폰 Safari에서 [QuietScroll 개인 서명용 IPA 받기](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-iOS-unsigned.ipa)를 눌러 파일 앱에 저장합니다. 현재 파일은 iOS 0.13.0 빌드 18입니다.
+1. 아이폰 Safari에서 [QuietScroll 개인 서명용 IPA 받기](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-iOS-unsigned.ipa)를 눌러 파일 앱에 저장합니다. 현재 파일은 iOS 0.13.1 빌드 19입니다. 네이티브 코드는 0.13.0과 같고 뒤로 가기를 고친 화면 리소스와 버전 정보만 갱신한 미서명 IPA입니다. 새 Xcode 빌드·이번 iOS 실행 검사는 GitHub 결제·사용 한도 차단으로 진행하지 못했습니다.
 2. LiveContainer **Apps → +**에서 IPA를 선택하고 QuietScroll을 실행합니다. 이 가져오기 절차는 [LiveContainer 공식 사용법](https://github.com/LiveContainer/LiveContainer#installing-apps)에 따른 것이며 **QuietScroll의 실제 LiveContainer 호환 성공을 뜻하지 않습니다**.
 3. 초기 화면·YouTube 재생·Music 검색과 재생·앱 재실행을 순서대로 확인합니다. 릴스 로그인과 재생도 아이폰에서 별도로 확인해야 합니다.
 4. LiveContainer 안에서 실행되지 않으면 같은 IPA를 SideStore의 **My Apps → +**에서 직접 서명·설치해 비교합니다. 직접 설치는 별도 앱 슬롯을 사용합니다. [공식 호환성 문제 확인 방법](https://livecontainer.github.io/docs/faq#fast-triage)
