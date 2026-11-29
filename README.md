@@ -1,5 +1,7 @@
 # QuietScroll
 
+
+
 YouTube 일반 영상·쇼츠와 Instagram 릴스를 앱 안에서 보고, 영상이 끝나면 자동으로 넘길 수 있습니다. 감상 반응과 플레이리스트 관계로 음악을 추천합니다. 0.10.0에서 추가한 YouTube 채널 검색과 취향 믹스도 포함합니다. Android·iOS·Windows에서 같은 음악 화면을 사용합니다. YouTube·Spotify·Apple Music 플레이리스트 공유 링크 가져오기도 지원합니다. 앱 자체 광고·회원가입·구독은 없습니다.
 
 **Windows Music 최신 버전은 0.12.1, Android·iOS는 0.12.0입니다.** Windows 첫 곡 초기화를 개선해 동일 공개 곡의 시작을 검증 EXE에서 7.39초에서 0.94초로 줄였습니다. 모든 기기의 검색·목록·표지·테마·미니 플레이어 개선도 포함합니다. Windows는 기존 앱을 완전히 종료한 뒤 새 EXE를 실행하세요.
@@ -92,13 +94,19 @@ QuietScroll에는 자체 분석·광고 SDK나 사용자 데이터를 수집하�
 
 확인 범위는 Windows 0.12.1·Android/iOS 0.12.0 소스와 공개 파일의 권한·구성입니다. 독립적인 외부 보안 감사나 모든 제삼자 웹 코드의 검증을 뜻하지 않습니다. [0.12.1 릴리즈](https://github.com/lowshot31/quietscroll-downloads/releases/tag/v0.12.1)에 파일별 SHA-256과 Android 인증서 지문을 공개합니다. 소스는 개발자 개인 비공개 저장소에서 관리하며 이 저장소에는 설치 파일·설명·화면만 공개합니다.
 
+## 백그라운드 재생 확인
+
+Windows Music 0.12.1 공개 EXE에서 최소화·숨김 상태의 실제 재생과 숨긴 상태의 다음 곡 전환을 무음으로 확인했습니다. Windows 잠금·절전은 미확인입니다. Android 0.12.0 에뮬레이터는 홈 이동·화면 끄기에서 실제 재생이 멈췄습니다. iOS 0.12.0도 비활성화 시 정지하는 코드와 백그라운드 오디오 미설정을 확인했으며 iPhone 실기기는 미검증입니다. **현재 모바일 버전은 백그라운드 음악 재생을 지원하지 않습니다.**
+
+iPhone 배포 안내는 [iLoader → LiveContainer + SideStore](IOS-INSTALL.md)를 기준으로 정리했습니다. 최초 설정 뒤 PC 없이 갱신하는 방법이며 7일 만료와 Wi-Fi·LocalDevVPN 조건은 유지됩니다. QuietScroll의 LiveContainer 실제 실행은 아직 미확인입니다.
+
 ## 다운로드 및 설치
 
 | 기기 | 최신 버전 받기 | 설치 방법 |
 |---|---|---|
 | Windows 10/11 · x64 · 0.12.1 | [Music EXE 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Music-Windows.exe) | 포터블 파일을 실행합니다. 별도 설치 프로그램이 없는 음악 전용 앱입니다. 코드 서명 인증서는 없습니다. |
 | Android 8.0 이상 · 0.12.0 | [Android APK 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Android.apk) | APK를 열고 설치합니다. 설치 권한을 요청하면 파일을 열 때 사용한 앱에 ‘이 출처 허용’을 선택하세요. |
-| iPhone · iOS 16 이상 · 0.12.0 | [개인 서명용 IPA 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-iOS-unsigned.ipa) | AltStore Classic의 **My Apps → +**에서 IPA를 골라 본인 계정으로 개인 서명하고 설치합니다. 미서명 파일을 바로 실행할 수는 없습니다. |
+| iPhone · iOS 16 이상 · 0.12.0 | [개인 서명용 IPA 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-iOS-unsigned.ipa) | [iLoader → LiveContainer + SideStore 설치 안내](IOS-INSTALL.md)를 따르세요. 최초 설정 후 아이폰에서 갱신합니다. LiveContainer 실기기 호환은 아직 미확인입니다. |
 
 Windows Music 0.9.3에서는 재생 버튼 아래의 스피커와 음량 막대로 앱 소리만 조절합니다. 음소거를 해제하면 이전 음량으로 돌아오며 다음 곡·재실행에도 선택을 유지합니다. 동영상 위의 휠도 앱 화면을 움직이고, 작은 창의 앨범 카드는 여러 줄로 배치됩니다.
 
@@ -112,6 +120,6 @@ Windows는 음악 기능을 제공합니다. YouTube 일반 영상·쇼츠·릴�
 
 Android 공개판은 같은 서명으로 기존 공개판 위에 업데이트할 수 있습니다. 개인 테스트용 디버그 APK는 서명이 달라 덮어쓸 수 없습니다. 앱을 삭제하면 그 앱의 로컬 데이터도 지워집니다.
 
-iPhone에서 무료 Apple 계정으로 설치하면 7일마다 갱신해야 합니다. AltServer가 실행 중인 PC와 iPhone이 같은 Wi-Fi에 연결돼 있으면 AltStore Classic이 자동 갱신을 시도합니다. [AltStore Classic Windows 설치 안내](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows) · [갱신 방법](https://faq.altstore.io/altstore-classic/altserver)
+iPhone은 [iLoader → LiveContainer + SideStore](IOS-INSTALL.md)를 기준으로 안내합니다. 무료 계정의 7일 갱신은 유지되며 초기 설정 후 PC 없이 아이폰에서 갱신합니다. Wi-Fi와 LocalDevVPN 연결이 필요합니다. 실제 QuietScroll의 LiveContainer 실행·갱신은 아직 미확인입니다.
 
 [버전별 설치 파일과 변경 사항](https://github.com/lowshot31/quietscroll-downloads/releases)
