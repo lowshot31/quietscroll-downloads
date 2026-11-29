@@ -29,6 +29,13 @@
       "title": "I Didn’t Change My Number",
       "duration": 158.592,
       "next": "Billie Bossa Nova"
+    },
+    "afterActivityDestroyed": {
+      "method": "Removed only the isolated QuietScroll task stack",
+      "uiOwners": 0,
+      "beforeSeconds": 1.849,
+      "afterSeconds": 7.036,
+      "paused": false
     }
   },
   "ios": {
