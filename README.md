@@ -1,32 +1,54 @@
 # QuietScroll
 
-YouTube 일반 영상, 쇼츠, Instagram 릴스를 앱 안에서 볼 수 있습니다. 쇼츠·릴스는 하단 중앙의 **자동 스크롤**을 켜면 영상이 끝날 때 다음 영상으로 넘어갑니다.
+YouTube 일반 영상·쇼츠와 Instagram 릴스를 앱 안에서 보고, 영상이 끝나면 자동으로 넘길 수 있습니다. **0.9.0에는 Music과 Windows 음악 앱을 추가했습니다.** 앱 자체 광고·회원가입·구독은 없습니다.
 
-[다운로드 및 설치](#다운로드-및-설치) · [화면으로 보는 전체 기능](FEATURES.md) · [일반 영상 광고 테스트 결과](FEATURES.md#일반-영상-광고-확인-결과)
+[다운로드 및 설치](#다운로드-및-설치) · [화면으로 보는 기능과 사용법](FEATURES.md) · [광고 차단 확인 결과](FEATURES.md#일반-영상-광고-확인-결과)
 
-[![QuietScroll 0.8.1 실제 화면. 자동 스크롤을 켠 쇼츠와 일반 유튜브 영상](images/watch.jpg)](FEATURES.md)
+[![Windows용 QuietScroll Music 실제 화면](images/music-windows.jpg)](FEATURES.md#music으로-음악-듣기)
 
-**유튜브 광고 차단**은 기본으로 켜져 있습니다. 배너와 쇼츠 피드의 광고 카드를 걸러내고, 일반 영상에서는 플레이어에 전달되는 광고 배치 정보를 제거합니다. Android에서는 차단을 껐을 때 재생된 15.86초짜리 중간 광고가 차단을 켰을 때 사라진 사례를 확인했습니다. **⋯ → 유튜브 광고 차단**에서 설정을 바꿀 수 있습니다. 영상 자체에 포함된 협찬은 재생됩니다.
+## Music
+
+모바일 상단 **Music**을 누르거나 Windows 앱을 실행하세요. 한국·미국·일본·영국·독일·프랑스·캐나다·호주 차트, 곡·아티스트 검색, 보관함, 셔플·반복·취침 예약을 사용할 수 있습니다. 곡 목록을 붙여넣으면 재생할 때 YouTube에서 같은 곡을 찾습니다. 연결된 버전이 마음에 들지 않으면 **재생 버전**에서 바꾸고 기억할 수 있습니다.
+
+![Android와 iPhone의 Music 실제 화면](images/music-mobile.jpg)
+
+차트는 Apple의 공개 지역별 Top 50, 검색은 iTunes 곡 정보와 YouTube 결과를 사용합니다. Spotify·Apple Music 계정 연결과 재생목록 링크 자동 가져오기는 지원하지 않습니다. 보관함·대기열·설정은 각 기기에 저장되며 기기 간 동기화는 없습니다.
+
+음악은 YouTube 웹 플레이어로 재생하고 추가 인코딩을 하지 않습니다. 모바일 화면 잠금·백그라운드 음악 재생과 오프라인 음원 저장은 이번 버전에서 지원하지 않습니다. iPhone 실기기의 재생은 아직 확인하지 못했으며 iOS 빌드·시뮬레이터 화면과 네이티브 검사를 통과한 상태입니다.
+
+## 유튜브 광고 차단과 자동 스크롤
+
+**유튜브 광고 차단은 기본으로 켜져 있습니다.** 홈의 Sponsored 카드, 배너와 쇼츠 피드 광고를 걸러내며 일반 영상의 광고 배치 정보도 제거합니다. 0.9.0에서 누락됐던 홈 광고 카드 규칙을 추가했습니다. 실제 응답의 광고 카드가 숨겨지고 일반 카드가 유지되는 것을 Android에서 확인했습니다.
+
+Android 일반 영상에서는 차단을 껐을 때 재생된 15.86초짜리 중간 광고가 차단을 켰을 때 사라진 사례를 확인했습니다. 시작 전 광고는 실제 광고가 나오는 조건을 확보하지 못해 미확인입니다. 모든 영상·계정에서 광고 제거를 보장하지 않으며 영상 안에 포함된 협찬은 재생됩니다. **⋯ → 유튜브 광고 차단**에서 설정을 바꿀 수 있습니다.
+
+상단 **Shorts** 또는 **Reels**에서 영상을 연 뒤 하단 중앙의 **자동 스크롤**을 켜세요. 끝을 감지하면 다음 영상으로 넘어갑니다. 배속, 위치 이동, 넘김 여유, 반복, 시간·영상 개수 종료, 다크·라이트와 강조색도 설정할 수 있습니다.
+
+[![자동 스크롤을 켠 쇼츠와 일반 유튜브 영상](images/watch.jpg)](FEATURES.md)
 
 ## 개인정보와 앱 권한
 
-**QuietScroll에는 회원가입과 자체 분석·광고 SDK가 없습니다.** 자동 스크롤은 기기에서 현재 영상의 재생 위치와 종료 상태를 확인해 동작합니다.
+QuietScroll에는 자체 분석·광고 SDK나 사용자 데이터를 수집하는 개발자 서버가 없습니다.
 
-- **시청 기록과 설정** — 이어보기를 위해 서비스별 마지막 영상 주소와 재생 위치를 앱 저장 공간에 저장합니다. 배속, 자동 넘김 설정, 테마도 기기에 저장합니다. QuietScroll 개발자에게 이 정보를 전송하는 코드는 없습니다.
-- **로그인과 쿠키** — 로그인 정보는 앱 안에 열린 Google·Instagram 등 해당 서비스의 로그인 화면에 입력합니다. QuietScroll은 비밀번호나 쿠키를 개발자에게 전송하지 않습니다. 사이트는 재생 요청을 받고 쿠키를 사용할 수 있으며, 사이트에서 처리하는 로그인·시청 활동에는 해당 서비스의 개인정보처리방침이 적용됩니다.
-- **기기 접근과 원격 제어** — 배포한 Android APK가 선언한 권한은 인터넷 연결(`INTERNET`) 하나입니다. 자동 스크롤에 접근성 서비스 권한을 요구하지 않습니다. iOS 설치 파일에도 연락처·사진·마이크·카메라 접근 권한 요청 항목이 없습니다. 재생 제어 코드는 설치 파일에 포함되어 있으며, 검토한 앱 코드에서 개발자가 외부 명령으로 사용자 기기를 조작하는 기능은 확인되지 않았습니다.
+- 이어보기 주소·재생 위치·설정, 음악 보관함·대기열·곡 연결 버전·차트 캐시는 기기에 저장합니다. Windows도 앱 데이터 폴더에 보관합니다. 이 정보를 개발자에게 전송하는 코드는 없습니다.
+- 음악 검색어와 차트 요청은 Apple·YouTube에 전달되고 앨범 이미지는 해당 이미지 서버에서 받습니다. YouTube·Instagram 웹 재생과 쿠키에는 해당 서비스의 개인정보처리방침이 적용됩니다.
+- 로그인은 해당 서비스의 화면에서 처리합니다. QuietScroll이 비밀번호나 쿠키를 개발자에게 전송하는 코드는 없습니다. Windows 음악 앱의 계정 로그인은 지원 범위에 포함하지 않습니다.
+- Android APK가 선언한 권한은 인터넷 연결 `INTERNET` 하나입니다. 접근성 서비스 권한을 요구하지 않습니다. IPA에도 연락처·사진·마이크·카메라 권한 요청 항목이 없습니다. 재생 제어 코드는 설치 파일에 포함돼 있습니다.
 
-**확인 범위**는 0.8.1 앱 소스와 공개 APK·IPA의 권한 및 구성입니다. 배포한 파일과 같은지 직접 확인하려면 [0.8.1 릴리즈의 ‘파일 확인’](https://github.com/lowshot31/quietscroll-downloads/releases/tag/v0.8.1)에서 SHA-256 값을 대조하세요. Android 배포 인증서 지문도 함께 공개합니다.
+확인 범위는 0.9.0 소스와 공개 파일의 권한·구성입니다. 독립적인 외부 보안 감사나 모든 제삼자 웹 코드의 검증을 뜻하지 않습니다. [0.9.0 릴리즈](https://github.com/lowshot31/quietscroll-downloads/releases/tag/v0.9.0)에 파일별 SHA-256과 Android 인증서 지문을 공개합니다. 소스는 개발자 개인 비공개 저장소에서 관리하며 이 저장소에는 설치 파일·설명·화면만 공개합니다.
 
 ## 다운로드 및 설치
 
 | 기기 | 최신 버전 받기 | 설치 방법 |
 |---|---|---|
-| Android 8.0 이상 | [Android APK 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Android.apk) | Android에서 APK를 열고 설치합니다. 설치 권한을 요청하면 파일을 열 때 사용한 앱에 ‘이 출처 허용’을 선택하세요. |
-| iPhone · iOS 16 이상 | [개인 서명용 IPA 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-iOS-unsigned.ipa) | iPhone의 ‘파일’에 저장한 뒤 AltStore Classic의 **My Apps → +**에서 IPA를 선택해 개인 서명하고 설치합니다. |
+| Windows 10/11 · x64 | [Music EXE 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Music-Windows.exe) | 포터블 파일을 실행합니다. 별도 설치 프로그램이 없는 음악 전용 앱입니다. 코드 서명 인증서는 없습니다. |
+| Android 8.0 이상 | [Android APK 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-Android.apk) | APK를 열고 설치합니다. 설치 권한을 요청하면 파일을 열 때 사용한 앱에 ‘이 출처 허용’을 선택하세요. |
+| iPhone · iOS 16 이상 | [개인 서명용 IPA 다운로드](https://github.com/lowshot31/quietscroll-downloads/releases/latest/download/QuietScroll-iOS-unsigned.ipa) | AltStore Classic의 **My Apps → +**에서 IPA를 골라 본인 계정으로 개인 서명하고 설치합니다. 미서명 파일을 바로 실행할 수는 없습니다. |
 
-Android에서 이후 버전은 기존 공개판 위에 설치할 수 있습니다. 개인 테스트용 디버그 APK를 이미 설치한 경우에는 서명이 달라 공개판으로 덮어쓸 수 없습니다. 테스트 앱을 삭제하면 그 앱의 설정과 로컬 데이터도 지워집니다.
+Windows는 음악 기능을 제공합니다. YouTube 일반 영상·쇼츠·릴스용 QuietScroll은 Android·iPhone 앱에 포함돼 있습니다. macOS·Linux용 실행 파일은 제공하지 않습니다.
 
-iPhone에서 무료 Apple 계정으로 설치한 앱은 7일마다 갱신이 필요합니다. iPhone과 AltServer가 실행 중인 PC가 같은 Wi-Fi에 연결되어 있으면 AltStore Classic이 자동 갱신을 시도합니다. [AltStore Classic Windows 설치 안내](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows) · [갱신 방법](https://faq.altstore.io/altstore-classic/altserver)
+Android 공개판은 같은 서명으로 기존 공개판 위에 업데이트할 수 있습니다. 개인 테스트용 디버그 APK는 서명이 달라 덮어쓸 수 없습니다. 앱을 삭제하면 그 앱의 로컬 데이터도 지워집니다.
+
+iPhone에서 무료 Apple 계정으로 설치하면 7일마다 갱신해야 합니다. AltServer가 실행 중인 PC와 iPhone이 같은 Wi-Fi에 연결돼 있으면 AltStore Classic이 자동 갱신을 시도합니다. [AltStore Classic Windows 설치 안내](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows) · [갱신 방법](https://faq.altstore.io/altstore-classic/altserver)
 
 [버전별 설치 파일과 변경 사항](https://github.com/lowshot31/quietscroll-downloads/releases)
