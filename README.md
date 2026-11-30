@@ -1,10 +1,19 @@
 # QuietScroll
 
+## 새 통합판 1.0.0 RC1
+
+[음악·YouTube·Shorts·Reels 통합판 다운로드](https://github.com/lowshot31/quietscroll-music/releases/tag/v1.0.0-rc.1) · [공개 소스와 검증 기록](https://github.com/lowshot31/quietscroll-music)
+
+Laya 기반 네이티브 음악 엔진에 무손실 공급원·다운로드·오프라인 보관함과 QuietScroll 동영상 모드를 합친 후보판입니다. 검증한 Android APK와 Java를 포함한 Windows ZIP을 제공합니다. iOS 통합 IPA는 Codemagic에서 빌드 중이며 패키지 확인 후 같은 릴리즈에 추가합니다. 외부 무손실 공급원은 사용자의 브라우저 검증과 곡·서버 가용성에 의존합니다.
+
+아래는 기존 0.x 앱의 설명입니다. 기존 안정판과 설치 안내도 계속 제공합니다.
+
+
 
 
 YouTube 일반 영상·쇼츠와 Instagram 릴스를 앱 안에서 보고, 영상이 끝나면 자동으로 넘길 수 있습니다. 감상 반응과 플레이리스트 관계로 음악을 추천합니다. 0.10.0에서 추가한 YouTube 채널 검색과 취향 믹스도 포함합니다. Android·iOS·Windows에서 같은 음악 화면을 사용합니다. YouTube·Spotify·Apple Music 플레이리스트 공유 링크 가져오기도 지원합니다. 앱 자체 광고·회원가입·구독은 없습니다.
 
-**Android·iOS 최신 버전은 0.13.1, Windows Music은 0.12.1입니다.** Windows 첫 곡 초기화를 개선해 동일 공개 곡의 시작을 검증 EXE에서 7.39초에서 0.94초로 줄였습니다. 모든 기기의 검색·목록·표지·테마·미니 플레이어 개선도 포함합니다. Windows는 기존 앱을 완전히 종료한 뒤 새 EXE를 실행하세요.
+**기존 0.x 배포는 Android·iOS 0.13.1, Windows Music 0.12.1입니다.** Windows 첫 곡 초기화를 개선해 동일 공개 곡의 시작을 검증 EXE에서 7.39초에서 0.94초로 줄였습니다. 모든 기기의 검색·목록·표지·테마·미니 플레이어 개선도 포함합니다. Windows는 기존 앱을 완전히 종료한 뒤 새 EXE를 실행하세요.
 
 [다운로드 및 설치](#다운로드-및-설치) · [화면으로 보는 기능과 사용법](FEATURES.md) · [광고 차단 확인 결과](FEATURES.md#일반-영상-광고-확인-결과)
 
