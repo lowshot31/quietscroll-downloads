@@ -4,7 +4,7 @@
 
 [음악·YouTube·Shorts·Reels 통합판 다운로드](https://github.com/lowshot31/quietscroll-music/releases/tag/v1.0.0-rc.1) · [공개 소스와 검증 기록](https://github.com/lowshot31/quietscroll-music)
 
-Laya 기반 네이티브 음악 엔진에 무손실 공급원·다운로드·오프라인 보관함과 QuietScroll 동영상 모드를 합친 후보판입니다. 검증한 Android APK와 Java를 포함한 Windows ZIP을 제공합니다. iOS 통합 IPA는 Codemagic에서 빌드 중이며 패키지 확인 후 같은 릴리즈에 추가합니다. 외부 무손실 공급원은 사용자의 브라우저 검증과 곡·서버 가용성에 의존합니다.
+Laya 기반 네이티브 음악 엔진에 무손실 공급원·다운로드·오프라인 보관함과 QuietScroll 동영상 모드를 합친 후보판입니다. 검증한 Android APK, iOS 17 이상 대상 IPA, Java를 포함한 Windows ZIP을 제공합니다. iOS는 Codemagic의 Xcode 27.1에서 새로 컴파일했고 SideStore에서 개인 서명이 필요합니다. iPhone 실기기 실행 검사는 남아 있습니다. 외부 무손실 공급원은 사용자의 브라우저 검증과 곡·서버 가용성에 의존합니다.
 
 통합 RC는 기존 0.x Music의 로컬 보관함·감상 기록을 자동으로 이전하지 않습니다.
 
